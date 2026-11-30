@@ -109,7 +109,8 @@ def tail(path, n=25):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser = argparse.ArgumentParser(
+        description="Regenerate the main results table, figures and analyses.")
     parser.add_argument("--quick", action="store_true",
                         help="only the steps needed for the main table and Figures 1-2")
     parser.add_argument("--verbose", action="store_true",
