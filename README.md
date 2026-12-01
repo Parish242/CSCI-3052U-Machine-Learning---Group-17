@@ -1,6 +1,7 @@
 # CSCI-3052U Machine Learning — Group 17
 
 **Evaluating LLMs and classical baselines on NormAd cultural-norm reasoning**
+
 Sam Nguyen, Paul Joseph, Parish Schitka, Caelan Schweizer
 
 ## 1. Project Summary
@@ -12,7 +13,7 @@ We classify whether the behaviour in a short story is socially acceptable in a g
 | | Tested with |
 |---|---|
 | OS | Windows 11 |
-| Hardware | CPU only: Intel Core Ultra 7 155H, 16 GB RAM. No GPU needed. |
+| Hardware | CPU only, No GPU needed. |
 | Python | 3.13.3 |
 | Key packages | scikit-learn 1.9.1, pandas 3.0.6, numpy 2.5.3, matplotlib 3.11.2, datasets 5.0.1 (all pinned in `requirements.txt`) |
 
@@ -25,13 +26,13 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-**LLM inference (not needed to reproduce the results).** The LLM predictions are already saved in `results/<model>/full/`, and the scripts score those files. Rerunning the LLMs needs a GPU and runs in the notebooks, not in `requirements.txt`:
+**LLM inference (not needed to reproduce the results).** The LLM predictions are already saved in `results/<model>/full/`, and the scripts score those files. Rerunning the LLMs needs a GPU and runs in the notebooks, in a separate environment: [`requirements-llm.txt`](requirements-llm.txt) pins the recorded InternLM versions and lists the lower bounds the Gemma run used. Exact Gemma versions were not recorded.
 
 | Notebook | Model | Hardware | Settings |
 |---|---|---|---|
-| `notebooks/normad_internlm2_5_7b_inference.ipynb` | InternLM2.5-7B-chat, 8-bit | Google Colab T4 | NormAd paper prompts, greedy, 20 new tokens; transformers 4.51.3, torch 2.11.0, bitsandbytes 0.50.2 |
+| `notebooks/normad_internlm2_5_7b_inference.ipynb` | InternLM2.5-7B-chat, 8-bit | Google Colab T4 | Prompts A.1.1 / A.1.2 from Ki et al. (2025), greedy, 20 new tokens; transformers 4.51.3, torch 2.11.0, bitsandbytes 0.50.2 |
 | `notebooks/Gemma-27B_v1-prompt.ipynb` | Gemma-2-27B-it, 4-bit NF4 | Kaggle, 2 GPUs | Custom "v1" prompt, greedy, 5 new tokens; closest code to the reported Gemma run |
-| `notebooks/Gemma-27B.ipynb` | Gemma-2-27B-it, 4-bit NF4 | Kaggle, 2 GPUs | Paper prompts, same as InternLM. **Not run**; no results are reported from it. |
+| `notebooks/Gemma-27B.ipynb` | Gemma-2-27B-it, 4-bit NF4 | Kaggle, 2 GPUs | Ki et al.'s prompts, same as InternLM. **Not run**; no results are reported from it. |
 
 ## 3. Data Setup
 
