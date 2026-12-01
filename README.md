@@ -1,6 +1,7 @@
 # CSCI-3052U Machine Learning — Group 17
 
 **Evaluating LLMs and classical baselines on NormAd cultural-norm reasoning**
+
 Sam Nguyen, Paul Joseph, Parish Schitka, Caelan Schweizer
 
 ## 1. Project Summary
@@ -12,7 +13,7 @@ We classify whether the behaviour in a short story is socially acceptable in a g
 | | Tested with |
 |---|---|
 | OS | Windows 11 |
-| Hardware | CPU only: Intel Core Ultra 7 155H, 16 GB RAM. No GPU needed. |
+| Hardware | CPU only, No GPU needed. |
 | Python | 3.13.3 |
 | Key packages | scikit-learn 1.9.1, pandas 3.0.6, numpy 2.5.3, matplotlib 3.11.2, datasets 5.0.1 (all pinned in `requirements.txt`) |
 
