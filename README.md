@@ -63,8 +63,8 @@ It prints the main table and then checks every regenerated result CSV against th
 
 | | |
 |---|---|
-| Expected runtime | About 13 minutes on the CPU above. The 10,000-resample paired bootstrap takes about 9 of those minutes. |
-| Faster option | `python reproduce.py --quick` builds only the main table and Figures 1–2 (about 10 minutes). |
+| Expected runtime | About 10 minutes, depends on CPU |
+| Faster option | `python reproduce.py --quick` builds only the main table and Figures 1–2, which saves a few minutes. |
 | Fixed seeds | Split and CV folds 42; Logistic Regression `random_state=42`; stratified dummy seeds 0–9; bootstrap RNG 42; country-grouped CV 42 (inner folds 42 + fold). The LLMs use greedy decoding, so their saved predictions are deterministic. |
 | Exit code | 0 if every checked file matches the committed results, 1 if any number changed or a script failed |
 
